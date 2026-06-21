@@ -4,6 +4,7 @@
 
 #include "page.h"
 #include "types.h"
+#include "wal.h"
 
 #define POOL_SIZE 16
 
@@ -22,6 +23,7 @@ typedef struct {
   BufferSlot *head;
   BufferSlot *tail;
   u32 page_count;
+  WAL wal;
 } Pager;
 
 int cache_flush(Pager *pager);
